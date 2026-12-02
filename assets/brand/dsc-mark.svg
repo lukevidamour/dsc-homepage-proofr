@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-2 -4 44 44" width="44" height="44">
+  <!-- Favicon: the "D" mark and square, lifted path-for-path from the live logo (dsc-logo-colour.svg). Not redrawn. -->
+  <rect x="-2" y="-4" width="44" height="44" rx="8" fill="#131620"/>
+  <path fill="#ffffff" d="M22.244.561H10.568V12.89h6.224V5.767h5.115c6.852 0 11.386 3.986 11.386 11.4 0 7.5-4.439 11.49-11.386 11.49h-5.115v-8.935h-6.224v14.137h11.676c10.567 0 17.467-6.191 17.467-16.694S32.811.561 22.244.561"/>
+  <path fill="#009EED" d="M10.591 12.895v6.831H0v-6.831z"/>
+</svg>

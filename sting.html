@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DSC logo sting</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/brand/dsc-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink: #131620; --white: #fbfbfa; --dim: rgb(244 244 242 / 0.5); }
+    html, body { margin: 0; height: 100%; background: var(--ink); color: var(--white); }
+    body { display: grid; place-items: center; overflow: hidden; font: 400 13px/1 "Host Grotesk", "Helvetica Neue", Helvetica, Arial, sans-serif; letter-spacing: 0.01em; -webkit-font-smoothing: antialiased; }
+    /* the logo at broadcast scale: 46% of the frame's width, centred on its own artwork */
+    .stage { width: min(46vw, 82vh * 4.54, 980px); color: var(--white); }
+    .ls { display: block; width: 100%; height: auto; overflow: visible; }
+    .ui { position: fixed; left: 32px; right: 32px; bottom: 28px; display: flex; justify-content: space-between; align-items: center; color: var(--dim); }
+    .ui button { font: inherit; color: var(--white); background: none; border: 0; padding: 16px 0; cursor: pointer; letter-spacing: inherit; }
+    @media (max-aspect-ratio: 1/1) { .stage { width: 74vw; } .ui span { display: none; } .ui { justify-content: flex-end; } }
+    .ui button:focus-visible { outline: 2px solid #009eed; outline-offset: 4px; }
+    .record .ui { display: none; }
+    .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .js .ls:not(.ls-playing):not(.ls-done) .ls-all { opacity: 0; } /* reduced motion: play() marks it done and the still logo shows */
+  </style>
+
+<!-- PROOF GATE (tools/proof/build_proof.py). A curtain for the client proof, not security. Remove for launch. -->
+<script>window.__gate={k:'dsc-proof',h:'caf39b231ebf961b33b4b5b5ce32ac3bae9cfb18de3ba01099fcd5b3565ba15f'};(function(){try{if(localStorage.getItem(__gate.k)===__gate.h||sessionStorage.getItem(__gate.k)===__gate.h)return}catch(e){}document.documentElement.classList.add('gated')})();</script>
+<style>
+.gate{display:none}
+html.gated{background:#131620}
+html.gated body{background:#131620}
+html.gated body>*:not(.gate){display:none!important}
+html.gated,html.gated *{cursor:auto!important}
+html.gated .gate{display:grid;place-items:center;min-height:100vh;min-height:100svh;padding:24px;background:#131620;color:#fbfbfa;font-family:'Host Grotesk','Helvetica Neue',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.gate__form{width:min(100%,360px)}
+.gate__logo{display:block;width:168px;height:auto;margin:0 0 56px}
+.gate__title{margin:0 0 32px;font-weight:400;font-size:34px;line-height:1.08;letter-spacing:-.03em}
+.gate__label{display:block;margin:0 0 6px;font-size:14px;line-height:1.4;color:rgba(244,244,242,.68)}
+.gate__row{display:flex;gap:12px;align-items:flex-end}
+.gate__input{flex:1;min-width:0;height:48px;margin:0;padding:0 0 2px;border:0;border-bottom:1px solid rgba(244,244,242,.4);border-radius:0;background:transparent;color:#fbfbfa;font:inherit;font-size:16px;letter-spacing:.06em;transition:border-color .5s cubic-bezier(.16,1,.3,1)}
+.gate__input:focus{outline:none;border-bottom-color:#009eed}
+.gate__btn{flex:none;height:48px;padding:0 24px;border:0;border-radius:0;background:#fbfbfa;color:#131620;font:inherit;font-size:15px;letter-spacing:-.005em;cursor:pointer!important;transition:background-color .5s cubic-bezier(.16,1,.3,1)}
+.gate__btn:hover{background:#fff}
+.gate__btn:focus-visible{outline:2px solid #009eed;outline-offset:4px}
+.gate__msg{min-height:22px;margin:16px 0 0;font-size:14px;line-height:1.55;color:rgba(244,244,242,.68)}
+.gate__sq{display:inline-block;width:11px;height:7px;margin-right:10px;background:#009eed;vertical-align:.12em}
+</style>
+</head>
+<body>
+<div class="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+  <form class="gate__form" novalidate>
+    <img class="gate__logo" src="assets/brand/dsc-logo-white.svg" alt="Data Storage Corporation" width="168" height="37">
+    <p class="gate__title" id="gate-title">Logo sting</p>
+    <label class="gate__label" for="gate-pw">Password</label>
+    <div class="gate__row"><input class="gate__input" id="gate-pw" type="password" autocomplete="current-password" spellcheck="false"><button class="gate__btn" type="submit">View</button></div>
+    <p class="gate__msg" aria-live="polite"><span class="gate__sq" aria-hidden="true"></span>A Potting Shed design proof</p>
+  </form>
+</div>
+<script>
+(function(){
+  if(!document.documentElement.classList.contains('gated'))return;
+  /* SHA-256 in plain JS (works on file:// and http, where crypto.subtle is missing) */
+  function sha256(a){function r(v,n){return(v>>>n)|(v<<(32-n))}var M=Math.pow(2,32),out='',w=[],L=a.length*8,h=[],k=[],c=0,comp={},i,j;
+    for(var q=2;c<64;q++){if(!comp[q]){for(i=0;i<313;i+=q)comp[i]=q;h[c]=(Math.pow(q,.5)*M)|0;k[c++]=(Math.pow(q,1/3)*M)|0}}
+    a+='\x80';while(a.length%64-56)a+='\x00';for(i=0;i<a.length;i++){j=a.charCodeAt(i);w[i>>2]|=j<<((3-i)%4)*8}
+    w[w.length]=(L/M)|0;w[w.length]=L;
+    for(j=0;j<w.length;){var x=w.slice(j,j+=16),o=h;h=h.slice(0,8);
+      for(i=0;i<64;i++){var a15=x[i-15],a2=x[i-2],A=h[0],E=h[4];
+        var t1=h[7]+(r(E,6)^r(E,11)^r(E,25))+((E&h[5])^((~E)&h[6]))+k[i]+(x[i]=(i<16)?x[i]:(x[i-16]+(r(a15,7)^r(a15,18)^(a15>>>3))+x[i-7]+(r(a2,17)^r(a2,19)^(a2>>>10)))|0);
+        var t2=(r(A,2)^r(A,13)^r(A,22))+((A&h[1])^(A&h[2])^(h[1]&h[2]));h=[(t1+t2)|0].concat(h);h[4]=(h[4]+t1)|0}
+      for(i=0;i<8;i++)h[i]=(h[i]+o[i])|0}
+    for(i=0;i<8;i++)for(j=3;j+1;j--){var b=(h[i]>>(j*8))&255;out+=(b<16?'0':'')+b.toString(16)}return out}
+  var f=document.querySelector('.gate__form'),inp=f.querySelector('input'),msg=f.querySelector('.gate__msg');
+  setTimeout(function(){inp.focus()},60);
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    if(sha256(unescape(encodeURIComponent(inp.value.trim().toLowerCase())))!==__gate.h){msg.textContent='That password isn\u2019t right. Try again.';inp.select();return}
+    var kept=false;try{localStorage.setItem(__gate.k,__gate.h);kept=true}catch(x){try{sessionStorage.setItem(__gate.k,__gate.h);kept=true}catch(y){}}
+    if(kept){location.reload();return}
+    document.documentElement.classList.remove('gated');scrollTo(0,0);dispatchEvent(new Event('resize'));   /* storage blocked: open in place */
+  });
+})();
+</script>
+  <main class="stage">
+    <h1 class="sr">Data Storage Corporation logo sting: the D, the square pushed out of its stem, the wordmark</h1>
+    <svg class="ls ls--sting" viewBox="0 0 265.106 58.351" aria-hidden="true" focusable="false">
+      <defs><clipPath id="ls-clip-sting"><rect x="39.9" y="-6" width="232" height="72"/></clipPath></defs>
+      <g class="ls-all">
+        <g clip-path="url(#ls-clip-sting)"><g class="ls-wm">
+        <path fill="currentColor" d="M55.347 18.852h.819v-.328c0-3.142-2.026-4.221-4.728-4.221a13.4 13.4 0 0 0-6.756 2.3l-2.315-4.269a16.9 16.9 0 0 1 9.651-2.952c6.464 0 10.228 3.468 10.228 9.518v14.96H56.6v-1.971a15 15 0 0 1 .1-1.686h-.1a7.970 7.970 0 0 1-7.478 4.219c-4.393 0-8.349-2.672-8.349-7.457 0-7.6 10.567-8.113 14.573-8.113M50.667 29.78c3.233 0 5.548-3.378 5.548-6.284v-.563h-1.062c-3.135 0-8.2.422-8.2 3.751 0 1.595 1.207 3.1 3.716 3.1"/>
+        <path fill="currentColor" d="M67.121 15.055h-3.185v-4.737h3.33V3.423h5.982v6.895h5.6v4.737h-5.6v9.285c0 3.94 3.186 4.5 4.874 4.5a5.7 5.7 0 0 0 1.11-.1v5.206a11 11 0 0 1-1.882.142c-3.426 0-10.229-.984-10.229-9.006Z"/>
+        <path fill="currentColor" d="M94.335 18.852h.821v-.328c0-3.142-2.027-4.221-4.729-4.221a13.4 13.4 0 0 0-6.755 2.3l-2.316-4.269a16.9 16.9 0 0 1 9.65-2.952c6.466 0 10.229 3.468 10.229 9.518v14.96H95.59v-1.971a15 15 0 0 1 .1-1.686h-.1a7.960 7.960 0 0 1-7.479 4.219c-4.39 0-8.348-2.672-8.348-7.457 0-7.6 10.567-8.113 14.572-8.113m-4.68 10.928c3.233 0 5.548-3.378 5.548-6.284v-.563h-1.061c-3.136 0-8.2.422-8.2 3.751 0 1.595 1.206 3.1 3.715 3.1"/>
+        <path fill="currentColor" d="M110.7 25.323s3.715 3.52 8.54 3.52c2.605 0 4.97-1.314 4.97-4.035 0-5.956-16.164-4.922-16.164-15.147 0-5.534 4.922-9.661 11.484-9.661 6.755 0 10.229 3.565 10.229 3.565l-2.7 4.923a12.680 12.680 0 0 0-7.579-2.908c-2.9 0-5.164 1.642-5.164 3.987 0 5.908 16.116 4.455 16.116 15.1 0 5.3-4.149 9.754-11.29 9.754a16.800 16.800 0 0 1-11.822-4.547Z"/>
+        <path fill="currentColor" d="M134.342 15.055h-3.186v-4.737h3.329V3.423h5.985v6.895h5.6v4.737h-5.6v9.285c0 3.94 3.185 4.5 4.872 4.5a5.7 5.7 0 0 0 1.11-.1v5.206a11 11 0 0 1-1.881.142c-3.425 0-10.229-.984-10.229-9.006Z"/>
+        <path fill="currentColor" d="M160.734 9.38c7.529 0 13.56 5.206 13.56 12.52 0 7.363-6.031 12.522-13.509 12.522-7.528 0-13.559-5.159-13.559-12.522 0-7.314 6.031-12.52 13.508-12.52m.051 19.978a7.206 7.206 0 0 0 7.285-7.458 7.311 7.311 0 1 0-14.62 0 7.217 7.217 0 0 0 7.335 7.458"/>
+        <path fill="currentColor" d="M176.806 9.941h5.887v4.128a16 16 0 0 1-.1 1.688h.1a8.420 8.420 0 0 1 7.817-6.143 7 7 0 0 1 1.108.093v5.863a11 11 0 0 0-1.448-.095 6.946 6.946 0 0 0-6.707 5.019 12.500 12.500 0 0 0-.529 3.893v9.473h-6.128Z"/>
+        <path fill="currentColor" d="M205.853 18.852h.819v-.328c0-3.142-2.024-4.221-4.729-4.221a13.4 13.4 0 0 0-6.754 2.3l-2.316-4.269a16.9 16.9 0 0 1 9.65-2.952c6.466 0 10.229 3.468 10.229 9.518v14.96h-5.645v-1.971a15 15 0 0 1 .1-1.686h-.1c.048 0-1.881 4.219-7.479 4.219-4.39 0-8.347-2.672-8.347-7.457 0-7.6 10.567-8.113 14.572-8.113m-4.681 10.928c3.233 0 5.548-3.378 5.548-6.284v-.563h-1.06c-3.137 0-8.2.422-8.2 3.751 0 1.595 1.207 3.1 3.715 3.1"/>
+        <path fill="currentColor" d="M226.021 38.643c3.763 0 6.95-1.545 6.95-5.816v-1.4a11 11 0 0 1 .1-1.269h-.1c-1.449 2.112-3.572 3.237-6.853 3.237-7.044 0-11.049-5.533-11.049-12.1s3.812-11.911 10.9-11.911c5.355 0 7.286 3.046 7.286 3.046h.144a4 4 0 0 1-.048-.656V9.942h5.749v22.465c0 8.207-6.561 11.3-12.979 11.3a20.040 20.040 0 0 1-8.733-2.067l1.834-4.545a16.9 16.9 0 0 0 6.8 1.545m7.094-17.305c0-5.439-2.75-6.893-6.079-6.893-3.715 0-5.792 2.625-5.792 6.66 0 4.172 2.221 7.269 6.177 7.269 2.944 0 5.694-1.643 5.694-7.036"/>
+        <path fill="currentColor" d="M254.2 9.381c7.093 0 10.906 5.016 10.906 11.347 0 .7-.145 2.3-.145 2.3h-16.985c.388 4.172 3.718 6.33 7.384 6.33a12.330 12.330 0 0 0 7.092-2.628l2.366 4.27a15.620 15.620 0 0 1-9.891 3.423c-8.154 0-13.223-5.721-13.223-12.522 0-7.361 5.164-12.519 12.5-12.519m4.729 9.566c-.1-3.237-2.171-4.973-4.873-4.973a5.680 5.680 0 0 0-5.886 4.973Z"/>
+        </g></g>
+        <g class="ls-corp">
+        <path fill="currentColor" d="M64.2 44.709a6.7 6.7 0 0 1 4.747 1.708l-.694.956a6.2 6.2 0 0 0-4.015-1.463 5.275 5.275 0 0 0-5.31 5.516 5.435 5.435 0 0 0 5.347 5.722 6.170 6.170 0 0 0 4.277-1.763l.75.92a7.030 7.030 0 0 1-5.042 2.045 6.640 6.640 0 0 1-6.68-6.9 6.544 6.544 0 0 1 6.62-6.741"/>
+        <path fill="currentColor" d="M79.7 44.71a6.667 6.667 0 0 1 6.716 6.736 6.719 6.719 0 1 1-13.433 0A6.667 6.667 0 0 1 79.7 44.71m0 12.439a5.494 5.494 0 0 0 5.366-5.7 5.369 5.369 0 1 0-10.732 0 5.48 5.48 0 0 0 5.366 5.7"/>
+        <path fill="currentColor" d="M91.225 44.936h3.9a5.9 5.9 0 0 1 2.476.356 3.84 3.84 0 0 1-.507 6.961v.038a5 5 0 0 1 .338.524l2.871 5.309h-1.479l-2.984-5.553h-3.32v5.553h-1.295Zm4.428 6.473a2.731 2.731 0 0 0 1.407-4.991 3.8 3.8 0 0 0-1.876-.32H92.52v5.311Z"/>
+        <path fill="currentColor" d="M104.886 44.936h4.559a4.006 4.006 0 1 1 0 8.01h-3.264v5.178h-1.295Zm4.39 6.848a2.68 2.68 0 0 0 2.908-2.871 2.642 2.642 0 0 0-2.889-2.815h-3.114v5.686Z"/>
+        <path fill="currentColor" d="M123.8 44.71a6.670 6.670 0 0 1 6.717 6.736 6.719 6.719 0 1 1-13.433 0 6.667 6.667 0 0 1 6.716-6.736m0 12.439a5.494 5.494 0 0 0 5.366-5.7 5.369 5.369 0 1 0-10.732 0 5.48 5.48 0 0 0 5.366 5.7"/>
+        <path fill="currentColor" d="M135.323 44.936h3.9a5.9 5.9 0 0 1 2.477.356 3.84 3.84 0 0 1-.507 6.961v.038a5 5 0 0 1 .338.524l2.87 5.309h-1.482l-2.983-5.553h-3.321v5.553h-1.295Zm4.429 6.473a2.731 2.731 0 0 0 1.407-4.991 3.8 3.8 0 0 0-1.878-.32h-2.663v5.311Z"/>
+        <path fill="currentColor" d="M155.495 53.922h-5.309l-1.5 4.2h-1.37l4.84-13.187h1.389l4.84 13.187h-1.37Zm-2.664-7.622s-.281 1.089-.507 1.708l-1.763 4.792h4.539l-1.726-4.785c-.226-.619-.508-1.708-.508-1.708Z"/>
+        <path fill="currentColor" d="M164.541 46.1h-4.746v-1.164h10.768V46.1h-4.727v12.023h-1.295Z"/>
+        <path fill="currentColor" d="M175.781 44.936v13.188h-1.294V44.936z"/>
+        <path fill="currentColor" d="M187.3 44.71a6.670 6.670 0 0 1 6.717 6.736 6.719 6.719 0 1 1-13.433 0 6.667 6.667 0 0 1 6.716-6.736m0 12.439a5.494 5.494 0 0 0 5.366-5.7 5.369 5.369 0 1 0-10.732 0 5.48 5.48 0 0 0 5.366 5.7"/>
+        <path fill="currentColor" d="M198.825 44.936h1.258l6.735 9.492c.45.656 1.087 1.783 1.087 1.783h.038s-.112-1.087-.112-1.783v-9.492h1.3v13.188h-1.257l-6.736-9.494c-.45-.655-1.088-1.781-1.088-1.781h-.038s.112 1.087.112 1.781v9.494h-1.294Z"/>
+        </g>
+        <rect class="ls-pulse" x="10.6" y="12.895" width="2.4" height="6.831" fill="#009eed" opacity="0"/>
+        <path class="ls-d" fill="currentColor" d="M22.244.561H10.568V12.89h6.224V5.767h5.115c6.852 0 11.386 3.986 11.386 11.4 0 7.5-4.439 11.49-11.386 11.49h-5.115v-8.935h-6.224v14.137h11.676c10.567 0 17.467-6.191 17.467-16.694S32.811.561 22.244.561"/>
+        <rect class="ls-sq" x="0" y="12.895" width="10.591" height="6.831" fill="currentColor"/>
+      </g>
+    </svg>
+  </main>
+  <div class="ui">
+    <span>Data Storage Corporation · logo sting</span>
+    <button type="button" data-replay>Replay (space)</button>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="logo-sting.js"></script>
+  <script>
+    document.documentElement.classList.add('js');
+    if (/[?&]record\b/.test(location.search)) document.documentElement.classList.add('record');
+    var svg = document.querySelector('.ls');
+    var go = function () { window.DSCSting.play(svg, { centered: true }); };
+    var auto = !/[?&]noauto\b/.test(location.search);   // ?noauto: for frame-by-frame review and capture
+    if (auto) document.fonts && document.fonts.ready.then(function () { setTimeout(go, 500); });
+    window.__sting = function (opts) { return window.DSCSting.play(svg, Object.assign({ centered: true }, opts || {})); };
+    document.querySelector('[data-replay]').addEventListener('click', go);
+    addEventListener('keydown', function (e) { if (e.code === 'Space') { e.preventDefault(); go(); } });
+  </script>
+</body>
+</html>
