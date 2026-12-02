@@ -52,7 +52,8 @@
     else gsap.set(all, { opacity: 0 });
     gsap.set(d, { opacity: DORMANT.d, fill: target(d), x: 0 });
     gsap.set(letters.concat(corp), { opacity: DORMANT.type, fill: function (i, el) { return target(el); } });
-    gsap.set(sq, { attr: { x: 0, width: SQ_W }, x: full ? -38 : -30, y: 1.7, opacity: 0, fill: target(sq) });
+    var from = opts.from != null ? opts.from : (full ? -38 : -30);   // how far out the plug starts (the footer mark uses less)
+    gsap.set(sq, { attr: { x: 0, width: SQ_W }, x: from, y: 1.7, opacity: 0, fill: target(sq) });
     if (pulse) gsap.set(pulse, { attr: { x: 10.6, width: 2.4 }, opacity: 0 });
 
     var t = 0;

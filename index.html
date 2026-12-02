@@ -12,7 +12,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Data Storage Corporation">
   <meta property="og:description" content="Powering a more resilient AI-driven future. Nasdaq: DTST.">
-  <meta property="og:image" content="https://PREVIEW-DOMAIN/assets/social/dsc-share-1200x630.jpg">
+  <meta property="og:image" content="https://pottingshed.github.io/dsc-website-proof/assets/social/dsc-share-1200x630.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/brand/dsc-mark.svg" type="image/svg+xml">
 
@@ -21,7 +21,7 @@
   <!-- Prototype loads from Google Fonts; the build self-hosts the same OFL files. -->
   <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,300..600;1,400&display=swap" rel="stylesheet">
   <!-- Icons: Material Symbols Sharp (Apache 2.0), square corners, weight 200, only the three glyphs used -->
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@40,200,0,0&icon_names=dns,lan,lock&display=block" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Sharp:opsz,wght,FILL,GRAD@40,200,0,0&icon_names=autorenew,candlestick_chart,dns,lan,lock,trending_up,verified&display=block" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 
 <!-- PROOF GATE (tools/proof/build_proof.py). A curtain for the client proof, not security. Remove for launch. -->
@@ -280,37 +280,44 @@ html.gated .gate{display:grid;place-items:center;min-height:100vh;min-height:100
     </div>
 
     <div class="wrap focus__stage" data-focus>
+      <!-- Desktop: picture and words share one pinned stage; scrolling the track below moves through the three areas -->
+      <div class="focus__pin">
       <div class="focus__media" aria-hidden="true">
-        <div class="focus__pin">
         <div class="focus__frame">
           <div class="focus__img is-active" data-focus-img="0"><img src="assets/media/focus-ai-resilience.jpg" srcset="assets/media/focus-ai-resilience.jpg 1200w, assets/media/focus-ai-resilience-2000.jpg 2000w" sizes="(max-width: 599px) 100vw, (max-width: 899px) 38vw, 47vw" alt="" width="1200" height="1500" loading="lazy" decoding="async"></div>
           <div class="focus__img" data-focus-img="1"><img src="assets/media/focus-cybersecurity.jpg" srcset="assets/media/focus-cybersecurity.jpg 1200w, assets/media/focus-cybersecurity-2000.jpg 2000w" sizes="(max-width: 599px) 100vw, (max-width: 899px) 38vw, 47vw" alt="" width="1200" height="1500" loading="lazy" decoding="async"></div>
           <div class="focus__img" data-focus-img="2"><img src="assets/media/focus-communications.jpg" srcset="assets/media/focus-communications.jpg 1200w, assets/media/focus-communications-2000.jpg 2000w" sizes="(max-width: 599px) 100vw, (max-width: 899px) 38vw, 47vw" alt="" width="1200" height="1500" loading="lazy" decoding="async"></div>
         </div>
-        <ol class="focus__index">
-          <li class="is-active"><i></i>AI Resilience</li>
-          <li><i></i>Cybersecurity</li>
-          <li><i></i>Intelligent Communications</li>
-        </ol>
-        </div>
       </div>
+      <div class="focus__copy">
       <ul class="focus__list" data-cms="focusAreas">
         <li class="area" data-focus-item="0">
           <figure class="area__media media"><img src="assets/media/focus-ai-resilience.jpg" srcset="assets/media/focus-ai-resilience.jpg 1200w, assets/media/focus-ai-resilience-2000.jpg 2000w" sizes="(max-width: 599px) 100vw, (max-width: 899px) 38vw, 47vw" alt="Fibre cabling running into a server rack" width="1200" height="1500" loading="lazy" decoding="async"></figure>
+          <span class="area__n" aria-hidden="true">01</span>
           <h3 class="area__title display-3">AI Resilience</h3>
           <p>As businesses become increasingly dependent on artificial intelligence, the ability to recover critical AI services following disruption becomes essential. We are focused on developing solutions that enable organizations to adopt AI with greater confidence, maintain operational control and demonstrate resilience.</p>
         </li>
         <li class="area" data-focus-item="1">
           <figure class="area__media media"><img src="assets/media/focus-cybersecurity.jpg" srcset="assets/media/focus-cybersecurity.jpg 1200w, assets/media/focus-cybersecurity-2000.jpg 2000w" sizes="(max-width: 599px) 100vw, (max-width: 899px) 38vw, 47vw" alt="An engineer working on a laptop in a server room" width="1200" height="1500" loading="lazy" decoding="async"></figure>
+          <span class="area__n" aria-hidden="true">02</span>
           <h3 class="area__title display-3">Cybersecurity</h3>
           <p>A more connected and intelligent world demands a more proactive approach to cybersecurity. We are focused on technologies that help businesses identify and address vulnerabilities, strengthen security, reduce operational risk and support regulatory compliance.</p>
         </li>
         <li class="area" data-focus-item="2">
           <figure class="area__media media"><img src="assets/media/focus-communications.jpg" srcset="assets/media/focus-communications.jpg 1200w, assets/media/focus-communications-2000.jpg 2000w" sizes="(max-width: 599px) 100vw, (max-width: 899px) 38vw, 47vw" alt="A customer service agent on a headset call" width="1200" height="1500" loading="lazy" decoding="async"></figure>
+          <span class="area__n" aria-hidden="true">03</span>
           <h3 class="area__title display-3">Intelligent Communications</h3>
           <p>Through our subsidiary <a class="inline" href="https://mynexxis.com/" rel="noopener">Nexxis</a>, we combine dependable communications infrastructure with AI-enabled voice services, helping organizations improve customer experiences, increase productivity and deliver essential services more efficiently.</p>
         </li>
       </ul>
+      <div class="focus__index" aria-label="Focus areas">
+        <button type="button" class="is-active" data-focus-go="0"><i><b></b></i>AI Resilience</button>
+        <button type="button" data-focus-go="1"><i><b></b></i>Cybersecurity</button>
+        <button type="button" data-focus-go="2"><i><b></b></i>Intelligent Communications</button>
+      </div>
+      </div>
+      </div>
+      <div class="focus__track" aria-hidden="true"></div>
     </div>
   </section>
 
@@ -318,15 +325,18 @@ html.gated .gate{display:grid;place-items:center;min-height:100vh;min-height:100
   <section class="why section" id="why" aria-labelledby="why-title">
     <div class="wrap grid">
       <p class="why__ask" data-fade>Why Data Storage Corporation?</p>
-      <h2 class="why__title display-2" id="why-title" data-split>Experience. <br class="br-m" aria-hidden="true">Expertise. <br class="br-m" aria-hidden="true">Ambition.</h2>
+      <h2 class="why__title display-2" id="why-title" data-split>Experience. <br class="br-m" aria-hidden="true">Expertise. <br aria-hidden="true">Ambition.</h2>
       <p class="why__intro prose" data-fade>We combine more than two decades of technology and business development experience with a clear vision for the opportunities ahead.</p>
-      <ul class="proof" data-cms="proofPoints">
-        <li class="proof__row" data-rule><h3 class="proof__title">25+ Years of Experience</h3><p>A heritage built on protecting business-critical systems, supporting regulatory compliance and helping organizations operate with confidence.</p></li>
-        <li class="proof__row" data-rule><h3 class="proof__title">An AI-Focused Growth Strategy</h3><p>A disciplined approach to developing and investing in technologies that address the growing commercial need for secure, reliable and resilient AI adoption.</p></li>
-        <li class="proof__row" data-rule><h3 class="proof__title">Proven Business Leadership</h3><p>An experienced management team with a track record of building, managing and growing specialist technology businesses.</p></li>
-        <li class="proof__row" data-rule><h3 class="proof__title">Recurring Revenue</h3><p>A focus on scalable business models that generate recurring revenue and support sustainable, long-term shareholder value.</p></li>
-        <li class="proof__row" data-rule><h3 class="proof__title">Publicly Listed</h3><p>Listed on Nasdaq (DTST), with a commitment to transparency, strong governance and accountability.</p></li>
-      </ul>
+      <!-- Why DSC (Luke's pick, 2 Dec): a fact sheet. The one hard figure leads beside the title; the other four sit in a row with fine square-cornered icons -->
+      <div class="pv2" data-cms="proofPoints">
+        <div class="pv2__lead" data-rule><h3 class="pv2__lead-title"><span class="pv2__fig">25<span class="pv2__plus">+</span></span> <span class="pv2__label">Years of Experience</span></h3><p>A heritage built on protecting business-critical systems, supporting regulatory compliance and helping organizations operate with&nbsp;confidence.</p></div>
+        <ul class="pv2__grid">
+          <li data-rule><span class="pv2__icon" aria-hidden="true">trending_up</span><h3>An AI-Focused Growth Strategy</h3><p>A disciplined approach to developing and investing in technologies that address the growing commercial need for secure, reliable and resilient AI adoption.</p></li>
+          <li data-rule><span class="pv2__icon" aria-hidden="true">verified</span><h3>Proven Business Leadership</h3><p>An experienced management team with a track record of building, managing and growing specialist technology businesses.</p></li>
+          <li data-rule><span class="pv2__icon" aria-hidden="true">autorenew</span><h3>Recurring Revenue</h3><p>A focus on scalable business models that generate recurring revenue and support sustainable, long-term shareholder value.</p></li>
+          <li data-rule><span class="pv2__icon" aria-hidden="true">candlestick_chart</span><h3>Publicly Listed</h3><p>Listed on <a class="inline" href="https://investors.dtst.com/stock-info">Nasdaq (DTST)</a>, with a commitment to transparency, strong governance and accountability.</p></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -383,76 +393,37 @@ html.gated .gate{display:grid;place-items:center;min-height:100vh;min-height:100
   </main>
 
   <!-- ============ FOOTER: details carried over from dtst.com (Tom, 2 Dec) ============ -->
-  <footer class="footer">
-    <div class="wrap footer__grid">
-      <div class="footer__brand">
-        <a class="footer__logo" href="#top" aria-label="Data Storage Corporation, back to top">
-          <svg class="ls ls--colour" viewBox="0 0 265.106 58.351" aria-hidden="true" focusable="false">
-      <defs><clipPath id="ls-clip-foot"><rect x="39.9" y="-6" width="232" height="72"/></clipPath></defs>
+  <footer class="footer" id="footer">
+    <!-- Footer (Luke, 2 Dec: after Motto; "make the icon bigger and have it do the animation... the sign up on that same
+         horizontal line... make the next part as neat and well laid out as possible"). The D mark plugs in when it comes
+         into view, with the one action level with it. Below one keyline, everything sits on the page's three columns
+         (1, 5, 9): the eight links in nav order, the three contacts on shared rows, then the base row. Space, not boxes. -->
+    <div class="wrap ft">
+      <div class="ft__top">
+        <a class="ft__mark footer__logo" href="#top" aria-label="Data Storage Corporation, back to top"><svg class="ls ls--mark" viewBox="0 0.561 39.711 33.298" aria-hidden="true" focusable="false">
       <g class="ls-all">
-        <g clip-path="url(#ls-clip-foot)"><g class="ls-wm">
-        <path fill="#004a83" d="M55.347 18.852h.819v-.328c0-3.142-2.026-4.221-4.728-4.221a13.4 13.4 0 0 0-6.756 2.3l-2.315-4.269a16.9 16.9 0 0 1 9.651-2.952c6.464 0 10.228 3.468 10.228 9.518v14.96H56.6v-1.971a15 15 0 0 1 .1-1.686h-.1a7.970 7.970 0 0 1-7.478 4.219c-4.393 0-8.349-2.672-8.349-7.457 0-7.6 10.567-8.113 14.573-8.113M50.667 29.78c3.233 0 5.548-3.378 5.548-6.284v-.563h-1.062c-3.135 0-8.2.422-8.2 3.751 0 1.595 1.207 3.1 3.716 3.1"/>
-        <path fill="#004a83" d="M67.121 15.055h-3.185v-4.737h3.33V3.423h5.982v6.895h5.6v4.737h-5.6v9.285c0 3.94 3.186 4.5 4.874 4.5a5.7 5.7 0 0 0 1.11-.1v5.206a11 11 0 0 1-1.882.142c-3.426 0-10.229-.984-10.229-9.006Z"/>
-        <path fill="#004a83" d="M94.335 18.852h.821v-.328c0-3.142-2.027-4.221-4.729-4.221a13.4 13.4 0 0 0-6.755 2.3l-2.316-4.269a16.9 16.9 0 0 1 9.65-2.952c6.466 0 10.229 3.468 10.229 9.518v14.96H95.59v-1.971a15 15 0 0 1 .1-1.686h-.1a7.960 7.960 0 0 1-7.479 4.219c-4.39 0-8.348-2.672-8.348-7.457 0-7.6 10.567-8.113 14.572-8.113m-4.68 10.928c3.233 0 5.548-3.378 5.548-6.284v-.563h-1.061c-3.136 0-8.2.422-8.2 3.751 0 1.595 1.206 3.1 3.715 3.1"/>
-        <path fill="#0079b8" d="M110.7 25.323s3.715 3.52 8.54 3.52c2.605 0 4.97-1.314 4.97-4.035 0-5.956-16.164-4.922-16.164-15.147 0-5.534 4.922-9.661 11.484-9.661 6.755 0 10.229 3.565 10.229 3.565l-2.7 4.923a12.680 12.680 0 0 0-7.579-2.908c-2.9 0-5.164 1.642-5.164 3.987 0 5.908 16.116 4.455 16.116 15.1 0 5.3-4.149 9.754-11.29 9.754a16.800 16.800 0 0 1-11.822-4.547Z"/>
-        <path fill="#0079b8" d="M134.342 15.055h-3.186v-4.737h3.329V3.423h5.985v6.895h5.6v4.737h-5.6v9.285c0 3.94 3.185 4.5 4.872 4.5a5.7 5.7 0 0 0 1.11-.1v5.206a11 11 0 0 1-1.881.142c-3.425 0-10.229-.984-10.229-9.006Z"/>
-        <path fill="#0079b8" d="M160.734 9.38c7.529 0 13.56 5.206 13.56 12.52 0 7.363-6.031 12.522-13.509 12.522-7.528 0-13.559-5.159-13.559-12.522 0-7.314 6.031-12.52 13.508-12.52m.051 19.978a7.206 7.206 0 0 0 7.285-7.458 7.311 7.311 0 1 0-14.62 0 7.217 7.217 0 0 0 7.335 7.458"/>
-        <path fill="#0079b8" d="M176.806 9.941h5.887v4.128a16 16 0 0 1-.1 1.688h.1a8.420 8.420 0 0 1 7.817-6.143 7 7 0 0 1 1.108.093v5.863a11 11 0 0 0-1.448-.095 6.946 6.946 0 0 0-6.707 5.019 12.500 12.500 0 0 0-.529 3.893v9.473h-6.128Z"/>
-        <path fill="#0079b8" d="M205.853 18.852h.819v-.328c0-3.142-2.024-4.221-4.729-4.221a13.4 13.4 0 0 0-6.754 2.3l-2.316-4.269a16.9 16.9 0 0 1 9.65-2.952c6.466 0 10.229 3.468 10.229 9.518v14.96h-5.645v-1.971a15 15 0 0 1 .1-1.686h-.1c.048 0-1.881 4.219-7.479 4.219-4.39 0-8.347-2.672-8.347-7.457 0-7.6 10.567-8.113 14.572-8.113m-4.681 10.928c3.233 0 5.548-3.378 5.548-6.284v-.563h-1.06c-3.137 0-8.2.422-8.2 3.751 0 1.595 1.207 3.1 3.715 3.1"/>
-        <path fill="#0079b8" d="M226.021 38.643c3.763 0 6.95-1.545 6.95-5.816v-1.4a11 11 0 0 1 .1-1.269h-.1c-1.449 2.112-3.572 3.237-6.853 3.237-7.044 0-11.049-5.533-11.049-12.1s3.812-11.911 10.9-11.911c5.355 0 7.286 3.046 7.286 3.046h.144a4 4 0 0 1-.048-.656V9.942h5.749v22.465c0 8.207-6.561 11.3-12.979 11.3a20.040 20.040 0 0 1-8.733-2.067l1.834-4.545a16.9 16.9 0 0 0 6.8 1.545m7.094-17.305c0-5.439-2.75-6.893-6.079-6.893-3.715 0-5.792 2.625-5.792 6.66 0 4.172 2.221 7.269 6.177 7.269 2.944 0 5.694-1.643 5.694-7.036"/>
-        <path fill="#0079b8" d="M254.2 9.381c7.093 0 10.906 5.016 10.906 11.347 0 .7-.145 2.3-.145 2.3h-16.985c.388 4.172 3.718 6.33 7.384 6.33a12.330 12.330 0 0 0 7.092-2.628l2.366 4.27a15.620 15.620 0 0 1-9.891 3.423c-8.154 0-13.223-5.721-13.223-12.522 0-7.361 5.164-12.519 12.5-12.519m4.729 9.566c-.1-3.237-2.171-4.973-4.873-4.973a5.680 5.680 0 0 0-5.886 4.973Z"/>
-        </g></g>
-        <g class="ls-corp">
-        <path fill="#ffffff" d="M64.2 44.709a6.7 6.7 0 0 1 4.747 1.708l-.694.956a6.2 6.2 0 0 0-4.015-1.463 5.275 5.275 0 0 0-5.31 5.516 5.435 5.435 0 0 0 5.347 5.722 6.170 6.170 0 0 0 4.277-1.763l.75.92a7.030 7.030 0 0 1-5.042 2.045 6.640 6.640 0 0 1-6.68-6.9 6.544 6.544 0 0 1 6.62-6.741"/>
-        <path fill="#ffffff" d="M79.7 44.71a6.667 6.667 0 0 1 6.716 6.736 6.719 6.719 0 1 1-13.433 0A6.667 6.667 0 0 1 79.7 44.71m0 12.439a5.494 5.494 0 0 0 5.366-5.7 5.369 5.369 0 1 0-10.732 0 5.48 5.48 0 0 0 5.366 5.7"/>
-        <path fill="#ffffff" d="M91.225 44.936h3.9a5.9 5.9 0 0 1 2.476.356 3.84 3.84 0 0 1-.507 6.961v.038a5 5 0 0 1 .338.524l2.871 5.309h-1.479l-2.984-5.553h-3.32v5.553h-1.295Zm4.428 6.473a2.731 2.731 0 0 0 1.407-4.991 3.8 3.8 0 0 0-1.876-.32H92.52v5.311Z"/>
-        <path fill="#ffffff" d="M104.886 44.936h4.559a4.006 4.006 0 1 1 0 8.01h-3.264v5.178h-1.295Zm4.39 6.848a2.68 2.68 0 0 0 2.908-2.871 2.642 2.642 0 0 0-2.889-2.815h-3.114v5.686Z"/>
-        <path fill="#ffffff" d="M123.8 44.71a6.670 6.670 0 0 1 6.717 6.736 6.719 6.719 0 1 1-13.433 0 6.667 6.667 0 0 1 6.716-6.736m0 12.439a5.494 5.494 0 0 0 5.366-5.7 5.369 5.369 0 1 0-10.732 0 5.48 5.48 0 0 0 5.366 5.7"/>
-        <path fill="#ffffff" d="M135.323 44.936h3.9a5.9 5.9 0 0 1 2.477.356 3.84 3.84 0 0 1-.507 6.961v.038a5 5 0 0 1 .338.524l2.87 5.309h-1.482l-2.983-5.553h-3.321v5.553h-1.295Zm4.429 6.473a2.731 2.731 0 0 0 1.407-4.991 3.8 3.8 0 0 0-1.878-.32h-2.663v5.311Z"/>
-        <path fill="#ffffff" d="M155.495 53.922h-5.309l-1.5 4.2h-1.37l4.84-13.187h1.389l4.84 13.187h-1.37Zm-2.664-7.622s-.281 1.089-.507 1.708l-1.763 4.792h4.539l-1.726-4.785c-.226-.619-.508-1.708-.508-1.708Z"/>
-        <path fill="#ffffff" d="M164.541 46.1h-4.746v-1.164h10.768V46.1h-4.727v12.023h-1.295Z"/>
-        <path fill="#ffffff" d="M175.781 44.936v13.188h-1.294V44.936z"/>
-        <path fill="#ffffff" d="M187.3 44.71a6.670 6.670 0 0 1 6.717 6.736 6.719 6.719 0 1 1-13.433 0 6.667 6.667 0 0 1 6.716-6.736m0 12.439a5.494 5.494 0 0 0 5.366-5.7 5.369 5.369 0 1 0-10.732 0 5.48 5.48 0 0 0 5.366 5.7"/>
-        <path fill="#ffffff" d="M198.825 44.936h1.258l6.735 9.492c.45.656 1.087 1.783 1.087 1.783h.038s-.112-1.087-.112-1.783v-9.492h1.3v13.188h-1.257l-6.736-9.494c-.45-.655-1.088-1.781-1.088-1.781h-.038s.112 1.087.112 1.781v9.494h-1.294Z"/>
-        </g>
         <rect class="ls-pulse" x="10.6" y="12.895" width="2.4" height="6.831" fill="#009eed" opacity="0"/>
-        <path class="ls-d" fill="#004a83" d="M22.244.561H10.568V12.89h6.224V5.767h5.115c6.852 0 11.386 3.986 11.386 11.4 0 7.5-4.439 11.49-11.386 11.49h-5.115v-8.935h-6.224v14.137h11.676c10.567 0 17.467-6.191 17.467-16.694S32.811.561 22.244.561"/>
-        <rect class="ls-sq" x="0" y="12.895" width="10.591" height="6.831" fill="#0079b8"/>
+        <path class="ls-d" fill="#ffffff" d="M22.244.561H10.568V12.89h6.224V5.767h5.115c6.852 0 11.386 3.986 11.386 11.4 0 7.5-4.439 11.49-11.386 11.49h-5.115v-8.935h-6.224v14.137h11.676c10.567 0 17.467-6.191 17.467-16.694S32.811.561 22.244.561"/>
+        <rect class="ls-sq" x="0" y="12.895" width="10.591" height="6.831" fill="#009eed"/>
       </g>
-    </svg>
-        </a>
-        <div class="footer__brand-meta">
-          <p class="footer__ticker">Nasdaq: DTST</p>
-          <a class="link link--light" href="https://investors.dtst.com/email-alerts">Sign up for email alerts</a>
-        </div>
+    </svg></a>
+        <a class="ft__cta" href="https://investors.dtst.com/email-alerts"><span>Sign up for email alerts</span><svg class="ft__arrow" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M1 8h13M9 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.25"/></svg></a>
       </div>
-      <address class="footer__col">
-        <h3 class="footer__h">Headquarters</h3>
-        <p>Data Storage Corporation<br>244 5th Avenue<br>2nd Fl., Suite 2821<br>New York, NY 10001</p>
-        <p><a href="tel:+12125644922">T:&nbsp;212-564-4922</a><br><a href="mailto:info@DTST.com">info@DTST.com</a></p>
-      </address>
-      <address class="footer__col">
-        <h3 class="footer__h">IR contact</h3>
-        <p>Crescendo Communications, LLC<br>12 E 49th Street<br>18th Floor<br>New York, NY 10019</p>
-        <p><a href="tel:+12126711020">T:&nbsp;212-671-1020</a><br><a href="mailto:DTST@crescendo-ir.com">DTST@crescendo-ir.com</a></p>
-      </address>
-      <address class="footer__col">
-        <h3 class="footer__h">Transfer agent</h3>
-        <p>VStock Transfer LLC<br>18 Lafayette Place<br>Woodmere, NY 11598</p>
-        <p><a href="tel:+12128288436">T:&nbsp;212-828-8436</a><br><a href="https://www.vstocktransfer.com/" rel="noopener">vstocktransfer.com</a></p>
-      </address>
-    </div>
-    <div class="wrap footer__base">
-      <p>&copy; 2026 Data Storage Corporation. All rights reserved.</p>
-      <p class="footer__legal">
-        <button class="mt" type="button" data-motion-toggle aria-pressed="false"><span class="mt__icon" aria-hidden="true"></span><span class="mt__label">Pause motion</span></button>
-        <a href="https://www.dtst.com/privacy-policy">Privacy policy</a><a href="https://www.dtst.com/disclaimer">Terms of use</a>
-      </p>
+      <nav class="ft__row ft__links" aria-label="Investor information"><ul class="ft__list"><li><a href="https://www.dtst.com/company-info">Company Info</a></li><li><a href="https://www.dtst.com/media">Media</a></li><li><a href="https://investors.dtst.com/press-releases">News &amp; Events</a></li></ul><ul class="ft__list"><li><a href="https://investors.dtst.com/management-team">Governance</a></li><li><a href="https://investors.dtst.com/stock-info">Stock Info</a></li><li><a href="https://investors.dtst.com/sec-filings">SEC Filings</a></li></ul><ul class="ft__list"><li><a href="https://investors.dtst.com/faqs">IR Resources</a></li><li><a href="https://www.dtst.com/contacts">Contacts</a></li></ul></nav>
+      <div class="ft__row ft__row--contacts">
+        <address class="ft__addr"><h3 class="ft__label">Headquarters</h3><p>Data Storage Corporation<br>244 5th Avenue<br>2nd Fl., Suite 2821<br>New York, NY 10001</p><p class="ft__reach"><a href="tel:+12125644922">T:&nbsp;212-564-4922</a><br><a href="mailto:info@DTST.com">info@DTST.com</a></p></address>
+        <address class="ft__addr"><h3 class="ft__label">IR contact</h3><p>Crescendo Communications, LLC<br>12 E 49th Street<br>18th Floor<br>New York, NY 10019</p><p class="ft__reach"><a href="tel:+12126711020">T:&nbsp;212-671-1020</a><br><a href="mailto:DTST@crescendo-ir.com">DTST@crescendo-ir.com</a></p></address>
+        <address class="ft__addr"><h3 class="ft__label">Transfer agent</h3><p>VStock Transfer LLC<br>18 Lafayette Place<br>Woodmere, NY 11598</p><p class="ft__reach"><a href="tel:+12128288436">T:&nbsp;212-828-8436</a><br><a href="https://www.vstocktransfer.com/" rel="noopener">vstocktransfer.com</a></p></address>
+      </div>
+      <div class="ft__row ft__base">
+        <p class="ft__copy">&copy; 2026 Data Storage Corporation. All rights reserved.</p>
+        <p class="ft__legal"><a href="https://www.dtst.com/privacy-policy">Privacy policy</a><a href="https://www.dtst.com/disclaimer">Terms of use</a></p>
+        <p class="ft__end"><button class="mt" type="button" data-motion-toggle aria-pressed="false"><span class="mt__icon" aria-hidden="true"></span><span class="mt__label">Pause motion</span></button><a class="ft__top-link" href="#top">Back to top <span aria-hidden="true">&uarr;</span></a></p>
+      </div>
     </div>
   </footer>
 
   <div class="cursor" aria-hidden="true" data-cursor></div>
-
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>

@@ -246,10 +246,12 @@ html.menu-open, html.menu-open body { overflow: hidden; } /* lock the page behin
 .js [data-split].is-split.is-in .line__in { transform: none; }
 .js.is-loaded .hero [data-split].is-split .line__in { transform: none; transition-duration: 1.5s; transition-delay: calc(0.3s + var(--li) * 0.13s); }
 
-/* the clip sits on the image, not the observed figure: a fully clipped target never reports as visible */
-.js [data-unveil] img { clip-path: inset(100% 0 0 0); transition: clip-path 1.5s var(--ease-io) var(--d, 0ms), transform 2.2s var(--ease-out) var(--d, 0ms); }
-.js [data-unveil] img:not([data-parallax]) { transform: scale(1.12); }
-.js [data-unveil].is-in img { clip-path: inset(0 0 0 0); }
+/* Images develop in (Luke, 2 Dec: "a more elegant transition" than the wipes): a slow fade up from the frame's own
+   ground while the picture settles from a touch larger, like a print coming up in the tray. Opacity and transform
+   only, so it stays on the compositor. The fade sits on the image, never the observed figure. */
+.js [data-unveil] img { opacity: 0; transition: opacity 1.8s var(--ease-out) var(--d, 0ms), transform 2.8s var(--ease-out) var(--d, 0ms); }
+.js [data-unveil] img:not([data-parallax]) { transform: scale(1.05); }
+.js [data-unveil].is-in img { opacity: 1; }
 .js [data-unveil].is-in img:not([data-parallax]) { transform: scale(1); }
 
 [data-rule] { position: relative; }
@@ -271,7 +273,7 @@ html.menu-open, html.menu-open body { overflow: hidden; } /* lock the page behin
 .vision__title { grid-column: 1 / 11; margin-bottom: clamp(56px, 6vw, 112px); }
 .vision { overflow-x: clip; }
 /* bleeds to the true left edge at every width, including screens wider than the content column */
-.vision__media { grid-column: 1 / 7; margin-left: calc(-1 * (var(--margin) + max(0px, (100vw - var(--maxw)) / 2))); aspect-ratio: 4 / 5; max-height: min(1080px, 94vh); } /* big screens: the crop widens rather than towering */
+.vision__media { background: var(--paper); grid-column: 1 / 7; margin-left: calc(-1 * (var(--margin) + max(0px, (100vw - var(--maxw)) / 2))); aspect-ratio: 4 / 5; max-height: min(1080px, 94vh); } /* big screens: the crop widens rather than towering */
 .vision__media img { height: 112%; margin-top: -6%; }
 .vision__body { grid-column: 8 / 13; align-self: end; }
 .vision__body p:not(.lead) { color: var(--dim-ink); }
@@ -296,39 +298,57 @@ html.menu-open, html.menu-open body { overflow: hidden; } /* lock the page behin
   font-feature-settings: "liga"; font-variation-settings: "wght" 200, "FILL" 0, "GRAD" 0, "opsz" 40;
   color: var(--signal);
 }
-.need p { font-size: 1rem; color: var(--dim-ink); text-wrap: pretty; }
+.need p { font-size: var(--fs-body); color: var(--dim-ink); text-wrap: pretty; } /* one body size across the page (was 16px here) */
 
 /* ---------- Our focus: cinematic and pinned (where DSC invests) ---------- */
 .focus { background: var(--ink); color: var(--white); }
 .focus__title { grid-column: 1 / 10; }
 /* One reading column: the intro and every area share one left edge (col 8), so the section has a single axis */
 .focus__intro { grid-column: 8 / 13; margin-top: clamp(28px, 2.6vw, 40px); color: var(--dim-paper); }
-.focus__stage { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); margin-top: clamp(56px, 5vw, 96px); }
+/* One pinned stage (Luke, 2 Dec: "needs more structure and refinement"). Picture and words are pinned together, framed by
+   the same top and bottom edges: the words open on a keyline level with the picture's top, and the index sits on the
+   picture's bottom edge. Scrolling the track beneath moves through the three areas; nothing in the stage ever sits empty. */
+.focus { --focus-top: calc(var(--nav-h-solid) + clamp(24px, 4vh, 40px)); --focus-gap: clamp(24px, 4vh, 40px); }
+.focus__stage { margin-top: clamp(56px, 5vw, 96px); }
+.focus__pin { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+.js .focus__pin { position: sticky; top: var(--focus-top); }
 .focus__media { grid-column: 1 / 7; }
-.focus__pin { position: sticky; top: calc(var(--nav-h-solid) + clamp(24px, 4vh, 40px)); }
-.focus__frame { position: relative; aspect-ratio: 4 / 5; width: 100%; max-height: calc(100vh - var(--nav-h-solid) - 140px); overflow: hidden; background: var(--ink); } /* the section's own ink: no lighter seam at sub-pixel edges (Luke, 2 Dec) */
-@supports (height: 100svh) { .focus__frame { max-height: calc(100svh - var(--nav-h-solid) - 140px); } }
-/* The index under the picture: the three areas, the logo's square marking the one being read */
-.focus__index { display: flex; gap: clamp(16px, 2vw, 32px); margin-top: 18px; padding-top: 16px; border-top: var(--keyline) solid var(--line-paper);
-  font: 400 var(--fs-meta)/1.2 var(--sans); letter-spacing: 0.01em; color: var(--dim-paper); }
-.focus__index li { display: flex; align-items: center; gap: 10px; transition: color 0.6s var(--ease-out); white-space: nowrap; }
-.focus__index li i { flex: none; width: 11px; height: 7px; background: rgb(244 244 242 / 0.22); transition: background-color 0.6s var(--ease-out); }
-.focus__index li.is-active { color: var(--white); }
-.focus__index li.is-active i { background: var(--signal); }
-.focus__img { position: absolute; inset: -1px; clip-path: inset(100% 0 0 0); transition: clip-path 1.4s var(--ease-io); }
-.focus__img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.1); transition: transform 2.2s var(--ease-out); }
-.focus__img.is-active, .focus__img.is-prev { clip-path: inset(0 0 0 0); }
+.focus__frame { position: relative; aspect-ratio: 4 / 5; width: 100%; max-height: calc(100vh - var(--focus-top) - var(--focus-gap)); overflow: hidden; background: var(--ink); } /* the section's own ink: no lighter seam at sub-pixel edges */
+@supports (height: 100svh) { .focus__frame { max-height: calc(100svh - var(--focus-top) - var(--focus-gap)); } }
+/* the pictures crossfade: the outgoing one stays fully up underneath while the new one dissolves in over it and
+   settles, so there is never a gap or a dark dip between them */
+.focus__img { position: absolute; inset: -1px; opacity: 0; transition: opacity 1.3s var(--ease-io); }
+.focus__img img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.04); transition: transform 2.6s var(--ease-out); }
+.focus__img.is-active, .focus__img.is-prev { opacity: 1; }
 .focus__img.is-active img { transform: scale(1); }
-.focus__list { grid-column: 8 / 13; }
-/* Each area opens on a keyline; the first keyline sits level with the top of the picture */
-.area { min-height: 72vh; display: flex; flex-direction: column; justify-content: flex-start; padding: 26px 0 56px; border-top: var(--keyline) solid var(--line-paper); }
-.area:last-child { min-height: 0; padding-bottom: 0; }
+.focus__copy { grid-column: 8 / 13; display: flex; flex-direction: column; }
+.focus__list { border-top: var(--keyline) solid var(--line-paper); }
+.js .focus__list { display: grid; }
+.area { padding-top: 26px; }
+.js .area { grid-area: 1 / 1; pointer-events: none; }
 .area__media { display: none; }
-.area__title { margin-bottom: 20px; transition: color 0.9s var(--ease-out); }
-.area p { color: var(--dim-paper); max-width: 30em; text-wrap: pretty; transition: color 0.9s var(--ease-out); }
+/* Oversized numbers (Luke, 2 Dec: "so each section holds the space better"): set big and tight, regular weight, lining
+   figures in signal blue, then made a quieter element (Luke, 2 Dec: "a more subtle design element"): light weight (300),
+   about 92px at 1440, so they hold the space without competing with the title */
+.area__n { display: block; margin: 4px 0 clamp(18px, 1.8vw, 28px) -0.04em; font-size: clamp(3.5rem, 1.25rem + 5vw, 6rem); font-weight: 300; line-height: 0.8; letter-spacing: -0.04em; font-variant-numeric: lining-nums tabular-nums; color: var(--signal); }
+.area__title { margin-bottom: 22px; }
+.area p { color: var(--dim-paper); max-width: 26em; font-size: var(--fs-lead); line-height: 1.45; text-wrap: pretty; }
 .area .inline { color: var(--white); }
-.area:not(.is-current) .area__title { color: rgb(244 244 242 / 0.34); }
-.area:not(.is-current) p { color: rgb(244 244 242 / 0.26); }
+/* the words change in place: the outgoing area clears quickly, the incoming one rises in, title first */
+.js .area > * { opacity: 0; transform: translateY(14px); transition: opacity 0.35s var(--ease-out), transform 0.6s var(--ease-out); }
+.js .area.is-current { pointer-events: auto; }
+.js .area.is-current > * { opacity: 1; transform: none; transition: opacity 0.9s var(--ease-out) 0.22s, transform 1.2s var(--ease-out) 0.22s; }
+.js .area.is-current > h3 { transition-delay: 0.3s; }
+.js .area.is-current > p { transition-delay: 0.4s; }
+/* The index on the picture's bottom edge: the three areas, the logo's square filling as you read each. Click to go */
+.focus__index { display: flex; gap: clamp(16px, 2vw, 32px); margin-top: auto; padding-top: 16px; border-top: var(--keyline) solid var(--line-paper); }
+.focus__index button { display: flex; align-items: center; gap: 10px; padding-block: 5px; margin-block: -5px; /* 25.6px: over the 24px minimum */ font: 400 var(--fs-meta)/1.2 var(--sans); letter-spacing: 0.01em; color: var(--dim-paper); white-space: nowrap; transition: color 0.6s var(--ease-out); }
+.focus__index button:hover, .focus__index button.is-active { color: var(--white); }
+.focus__index i { position: relative; flex: none; width: 11px; height: 7px; overflow: hidden; background: rgb(244 244 242 / 0.22); }
+.focus__index i b { position: absolute; inset: 0; background: var(--signal); transform: scaleX(var(--p, 0)); transform-origin: left; }
+@media (max-width: 1399px) { .focus__index { flex-direction: column; gap: 10px; } } /* one line needs ~510px; below 1400 the column is narrower, so the three stack as a short legend */
+.focus__track { display: none; }
+.js .focus__track { display: block; height: 180vh; } /* 60vh of scroll per area */
 
 /* ---------- Why DSC: proof as a keylined table (Harvey's discipline) ---------- */
 .why__ask { grid-column: 1 / 13; display: flex; align-items: center; gap: 12px; margin-bottom: clamp(20px, 2vw, 28px); font-size: var(--fs-body); color: var(--dim-ink); }
@@ -338,14 +358,14 @@ html.menu-open, html.menu-open body { overflow: hidden; } /* lock the page behin
 .proof { grid-column: 1 / 13; margin-top: clamp(64px, 6vw, 112px); }
 .proof__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); padding-block: clamp(26px, 2.5vw, 38px); }
 .proof__row:last-child { border-bottom: var(--keyline) solid var(--line-ink); }
-.proof__title { grid-column: 1 / 7; font-size: var(--fs-display-3); line-height: 1.12; letter-spacing: -0.024em; font-weight: 400; text-wrap: balance; }
-.proof__row p { grid-column: 7 / 12; color: var(--dim-ink); padding-top: 0.3em; text-wrap: pretty; }
+.proof__title { position: relative; grid-column: 1 / 7; font-size: var(--fs-display-3); line-height: 1.12; letter-spacing: -0.024em; font-weight: 400; text-wrap: balance; }
+.proof__row p { grid-column: 8 / 13; max-width: 30em; color: var(--dim-ink); padding-top: 0.3em; text-wrap: pretty; } /* col 8: the page's second axis (vision text, focus words, the intros) */
 
 /* ---------- Management team ---------- */
 .team { padding-top: 0; }
 .team__title { grid-column: 1 / 10; }
 .team__intro { grid-column: 1 / 7; margin-top: clamp(24px, 2.4vw, 36px); color: var(--dim-ink); }
-.people { grid-column: 4 / 13; margin-top: clamp(64px, 6vw, 104px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 48px; }
+.people { grid-column: 1 / 13; margin-top: clamp(64px, 6vw, 104px); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 48px; }
 .person__link { display: block; }
 .person__photo { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: #e5e1de; margin-bottom: 20px; } /* the portraits' own studio ground: no hairline at sub-pixel edges. No keyline on photos, by decision */
 .person__photo img { width: 100%; height: 100%; object-fit: cover; /* crops are baked: matched head size and eye line (_dev/faces.swift) */ transition: transform 1.6s var(--ease-out); }
@@ -359,38 +379,75 @@ html.menu-open, html.menu-open body { overflow: hidden; } /* lock the page behin
 .plus::before { left: 0; right: 0; top: 4px; height: 1px; }
 .plus::after { top: 0; bottom: 0; left: 4px; width: 1px; transition: transform 0.7s var(--ease-out); }
 .person__link:hover .plus::after { transform: rotate(90deg); }
-.team__cta { grid-column: 4 / 13; justify-self: start; margin-top: clamp(48px, 4.5vw, 72px); }
+.team__cta { grid-column: 1 / 13; justify-self: start; margin-top: clamp(48px, 4.5vw, 72px); }
 
 /* ---------- Closing: the continuity field ---------- */
 .closing { position: relative; min-height: 65vh; min-height: 65svh; display: flex; align-items: flex-end; color: var(--white); background: var(--ink); overflow: clip; isolation: isolate; }
 .closing__field { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; }
-.closing__inner { padding-block: var(--section) clamp(72px, 7vw, 112px); } /* Luke, 2 Dec: 65vh, not a full screen; the copy sets a floor on short screens */ /* the copy keeps its pointer (cursor inverts over it, text selects); the field listens on the whole section */
+.closing__inner { padding-block: clamp(56px, 8vh, 120px); } /* Luke, 2 Dec: 65vh, not a full screen. Equal padding top and bottom, scaled to the screen's height, so the section lands at 65vh on a laptop. The copy keeps its pointer (text selects); the field listens on the whole section */
 .closing__title { max-width: 14em; }
 .closing__body { margin-top: clamp(24px, 3vw, 40px); max-width: 29em; font-size: var(--fs-lead); line-height: 1.45; color: var(--dim-paper); }
 .closing__body p + p { margin-top: 0.6em; color: var(--white); }
 .closing__ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: clamp(32px, 3.4vw, 48px); }
 
-/* ---------- Footer: the same details as the IR footer ---------- */
+/* ---------- Footer: the D mark and the one action on one line; below, everything on the page's three columns ---------- */
 .footer { background: var(--ink); color: var(--white); font-size: var(--fs-small); line-height: 1.6; }
-.footer__grid { position: relative; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); row-gap: 56px; padding-block: clamp(56px, 5vw, 88px); }
-.footer__grid::before { content: ""; position: absolute; left: var(--margin); right: var(--margin); top: 0; height: var(--keyline); background: var(--line-paper); }
-.footer__brand { grid-column: 1 / -1; grid-row: 1; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.footer__logo { width: 190px; }
-.footer__logo svg { width: 100%; height: auto; overflow: visible; }
-.js .footer__logo.is-waiting .ls-all { opacity: 0; } /* hidden until its sting plays, so the finished logo never flashes first */
-.footer__brand-meta { display: flex; align-items: baseline; gap: 28px; }
-.footer__ticker { font: 400 var(--fs-meta)/1 var(--sans); letter-spacing: 0.01em; font-variant-numeric: tabular-nums; color: var(--dim-paper); }
-.link--light { margin-top: 0; font-size: var(--fs-small); }
-.footer__col { grid-column: span 4; color: var(--dim-paper); }
-.footer__h { font-size: var(--fs-small); font-weight: 400; color: var(--white); margin-bottom: 12px; }
-.footer__col p + p { margin-top: 12px; }
-.footer__col a { transition: color var(--t-fast); }
-.footer__col a:hover { color: var(--white); }
-.footer__base { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding-block: 22px 30px; border-top: var(--keyline) solid var(--line-paper); color: var(--dim-paper); font-size: 0.8125rem; }
-.footer__legal { display: flex; align-items: center; gap: 28px; }
-.footer__legal a, .mt { padding-block: 13px; margin-block: -13px; } /* 48px to tap, same look */
-.footer__legal a { transition: color var(--t-fast); }
-.footer__legal a:hover { color: var(--white); }
+.ft__top { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-items: end; padding-block: clamp(72px, 7vw, 128px) clamp(48px, 4vw, 64px); } /* the links hang a little closer below the line than the contacts sit below the links */
+.ft__mark { grid-column: 1 / 4; display: block; width: clamp(80px, 6.6vw, 104px); }
+.ft__mark svg { display: block; width: 100%; height: auto; overflow: visible; } /* the plug travels in from outside the mark's box */
+.js .ft__mark.is-waiting .ls-all { opacity: 0; } /* hidden until its sting plays, so the finished mark never flashes first */
+.ft__mark .ls-sq { transition: transform 0.7s var(--ease-out); }
+.ft__mark.is-ready:hover .ls-sq { transform: translateX(-2.5px); } /* the plug eases out a touch: found, not announced */
+/* the one action, level with the mark: a large line with its own rule, its rule on the D's base, an arrow at cap height */
+.ft__cta { grid-column: 9 / 13; display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding-bottom: 14px; border-bottom: var(--keyline) solid var(--line-paper);
+  font-size: var(--fs-display-3); line-height: 1.12; letter-spacing: -0.024em; color: var(--white); transition: color var(--t-fast), border-color var(--t-fast); }
+.ft__arrow { flex: none; width: 0.7em; height: 0.7em; transform: translateY(0.02em); transition: transform 0.6s var(--ease-out); }
+.ft__cta:hover { color: var(--signal); border-bottom-color: rgb(0 158 237 / 0.6); }
+.ft__cta:hover .ft__arrow { transform: translate(4px, 0.02em); }
+.ft__row { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
+/* the links: the header nav's eight, in its order, flowing down the three columns (3, 3, 2) */
+.ft__links { padding-top: 0; } /* no keyline (Luke, 2 Dec): the D's base and the sign-up's rule are the divider, optically */
+.ft__list { grid-column: span 4; display: grid; gap: 6px; align-content: start; }
+.ft__list a { display: inline-block; font-size: var(--fs-body); line-height: 1.5; color: var(--white); transition: color var(--t-fast); } /* inline-block: the full 25.5px line is the target, over the 24px minimum */
+.ft__list a:hover { color: var(--signal); }
+/* the contacts: label, address and phone/email on shared rows, so the lines align across the three */
+.ft__row--contacts { grid-template-rows: auto auto auto; margin-top: clamp(56px, 5vw, 88px); }
+.ft__addr { grid-column: span 4; grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: 0; align-content: start; font-style: normal; color: var(--dim-paper); font-size: 0.9375rem; line-height: 1.6; }
+.ft__label { display: block; margin-bottom: 14px; font-size: var(--fs-small); font-weight: 400; line-height: 1.3; color: rgb(244 244 242 / 0.5); }
+.ft__addr .ft__reach { margin-top: 12px; font-variant-numeric: tabular-nums; }
+.ft__addr a { transition: color var(--t-fast); }
+.ft__addr a:hover { color: var(--white); }
+.ft__base { align-items: center; margin-top: clamp(72px, 6.5vw, 112px); padding-block: 22px 30px; border-top: var(--keyline) solid var(--line-paper); color: var(--dim-paper); font-size: var(--fs-small); }
+.ft__copy, .ft__legal, .ft__end { grid-column: span 4; }
+.ft__legal { display: flex; gap: 28px; }
+.ft__end { display: flex; justify-content: space-between; align-items: center; gap: 24px; }
+.ft__legal a, .ft__top-link { transition: color var(--t-fast); }
+.ft__legal a:hover, .ft__top-link:hover { color: var(--white); }
+.ft__legal a, .ft__top-link, .mt { padding-block: 13px; margin-block: -13px; } /* 48px to tap, same look */
+
+@media (pointer: coarse) {
+  .ft__list { gap: 0; } .ft__list a { display: inline-block; padding-block: 9.5px; } /* 44.5px to tap */
+  .ft__cta { min-height: 44px; }
+}
+@media (max-width: 1199px) {
+  .ft__cta { grid-column: 7 / 13; }
+}
+@media (max-width: 899px) {
+  .ft__mark { grid-column: 1 / 4; }
+  .ft__cta { grid-column: 5 / 13; }
+  .ft__row--contacts { grid-template-rows: none; row-gap: 40px; }
+  .ft__addr { grid-column: 1 / -1; grid-row: auto; grid-template-rows: none; }
+  .ft__copy { grid-column: 1 / -1; } .ft__legal { grid-column: 1 / 7; margin-top: 16px; } .ft__end { grid-column: 7 / 13; margin-top: 16px; }
+}
+@media (max-width: 599px) {
+  .ft__top { row-gap: 40px; }
+  .ft__mark, .ft__cta { grid-column: 1 / -1; }
+  .ft__list { grid-column: span 6; }
+  .ft__list:nth-child(3) { margin-top: 0; }
+  .ft__legal, .ft__end { grid-column: 1 / -1; }
+  .ft__end { justify-content: flex-start; gap: 28px; }
+}
+
 .mt { display: inline-flex; align-items: center; gap: 10px; color: var(--dim-paper); transition: color var(--t-fast); }
 .mt:hover { color: var(--white); }
 .mt__icon { position: relative; width: 8px; height: 9px; }
@@ -402,6 +459,8 @@ html.menu-open, html.menu-open body { overflow: hidden; } /* lock the page behin
 
 /* ---------- Touch: every control reaches 44px to tap (Apple 44pt / Material 48dp) ---------- */
 @media (pointer: coarse) {
+  .focus__index { gap: 0; }
+  .focus__index button { padding-block: 14.5px; margin-block: 0; } /* 44px to tap, the button itself (an overhanging hit area read as spill) */
   .link, .quote, .nav__logo, .footer__logo, .link--light { position: relative; }
   .link::after, .quote::after, .nav__logo::after, .footer__logo::after { content: ""; position: absolute; inset: -8px -6px; }
   .nav__links a { padding: 12px 4px; margin-inline: -4px; }
@@ -429,6 +488,72 @@ html.menu-open, html.menu-open body { overflow: hidden; } /* lock the page behin
   .cursor.is-hot { background: #fff; mix-blend-mode: difference; } /* top-level element, so the blend reaches the page */
 }
 
+/* Round 3 (Luke, 2 Dec: "these sections can still be refined"). From 1200px the section headers sit side by side: the
+   title on the left, the intro hanging from the title's baseline on the second axis (col 8), so no header floats in
+   its own empty half. "Why DSC" reads as a ledger on the same axis, and the reading row is marked by the logo's square
+   hung in the margin. The team gets a full-width row: the people investors back are no longer the smallest pictures. */
+@media (min-width: 1200px) {
+  .why__title, .why__intro { grid-row: 2; }
+  .team__title, .team__intro { grid-row: 1; }
+  .why__title, .team__title { grid-column: 1 / 8; align-self: baseline; }
+  .why__intro, .team__intro { grid-column: 8 / 13; align-self: baseline; margin-top: 0; }
+  .proof__title::before { content: ""; position: absolute; left: -25px; top: 0.5em; width: 11px; height: 7px; background: var(--signal);
+    opacity: 0; transform: translateX(-6px); transition: opacity 0.6s var(--ease-out), transform 0.9s var(--ease-out); }
+  .proof__row.is-reading .proof__title::before { opacity: 1; transform: none; }
+}
+
+.pv2 { grid-column: 1 / 13; margin-top: clamp(64px, 6vw, 112px); }
+
+
+/* Route 2: a fact sheet. The figure is set big and tight; the four follow as one row of equal columns */
+.pv2__lead { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); padding-block: clamp(26px, 2.6vw, 40px) clamp(56px, 5.5vw, 96px); }
+.pv2__lead-title { grid-column: 1 / 8; font-weight: 400; }
+.pv2 { --pv2-fig: clamp(6rem, 2rem + 11vw, 13rem); }
+.pv2__fig { display: block; font-size: var(--pv2-fig); line-height: 0.8; letter-spacing: -0.06em; margin-left: -0.05em; }
+.pv2__plus { color: var(--signal-on-paper); }
+.pv2__label { display: block; margin-top: clamp(18px, 1.8vw, 28px); font-size: var(--fs-display-3); line-height: 1.12; letter-spacing: -0.024em; }
+.pv2__lead p { grid-column: 8 / 13; align-self: end; max-width: 30em; color: var(--dim-ink); text-wrap: pretty; }
+.pv2__grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto auto auto; column-gap: var(--gap); }
+.pv2__grid li { grid-row: span 3; display: grid; grid-template-rows: subgrid; row-gap: 0; align-content: start; padding-top: clamp(24px, 2.2vw, 32px); } /* icon, title, text on shared rows: every description starts on one line */
+.pv2__grid h3 { margin-bottom: 14px; font-size: 1.375rem; line-height: 1.2; letter-spacing: -0.018em; font-weight: 400; text-wrap: balance; }
+.pv2__grid p { font-size: var(--fs-body); color: var(--dim-ink); text-wrap: pretty; }
+.pv2__icon {
+  display: block; width: 40px; height: 40px; margin: 0 0 26px -4px; overflow: hidden;
+  font-family: "Material Symbols Sharp"; font-size: 40px; line-height: 1; font-weight: normal; font-style: normal;
+  letter-spacing: normal; text-transform: none; white-space: nowrap; direction: ltr; -webkit-font-smoothing: antialiased;
+  font-feature-settings: "liga"; font-variation-settings: "wght" 200, "FILL" 0, "GRAD" 0, "opsz" 40; color: var(--signal-on-paper);
+}
+
+
+
+/* Cap-top alignment (Luke, 2 Dec: "the top of the title should be the same height as the top of the para"). A paragraph
+   beside a title starts level with the title's capitals, not its baseline. From Host Grotesk's metrics, measured on the
+   loaded font (ascent 1.015, descent .315, cap height .700, figures .712), a line's cap-top sits L/2 - 0.35f below the
+   top of its box, so each offset is exact at every size: display-2 (lh 1.06) 0.18f, display-3 (lh 1.12) 0.21f,
+   statement rows (lh 1.04) 0.17f, body (17px, lh 1.6) 0.45f; the 25+ figure (lh .8) 0.038f. */
+@media (min-width: 1200px) {
+  .why__title, .team__title { align-self: start; }
+  .why__intro, .team__intro { align-self: start; margin-top: calc(var(--fs-display-2) * 0.18 - 1.0625rem * 0.45); }
+}
+@media (min-width: 900px) {
+}
+
+/* Route 2 refined (Luke, 2 Dec: "the top two parts haven't quite come together"). From 1200px the header and the figure
+   are one composition: the question, title and intro on the left; the figure on the second axis as their evidence, its
+   numerals level with the title's capitals; then one keyline and the row of four. */
+@media (min-width: 1200px) {
+  .why .grid { grid-template-rows: auto auto 1fr auto; } /* the figure's extra height goes below the intro, not between title and intro */
+  .pv2 { display: contents; }
+  .why__title { grid-column: 1 / 8; grid-row: 2; }
+  .why__intro { grid-column: 1 / 7; grid-row: 3; align-self: start; margin-top: clamp(28px, 2.6vw, 40px); }
+  .pv2__lead { grid-column: 8 / 13; grid-row: 2 / 4; display: block; align-self: start; padding: 0;
+    margin-top: calc(var(--fs-display-2) * 0.18 - var(--pv2-fig) * 0.038); }
+  .pv2__lead::before { display: none; }
+  .pv2__lead-title { display: block; }
+  .pv2__lead p { margin-top: 18px; max-width: 26em; }
+  .pv2__grid { grid-column: 1 / 13; grid-row: 4; margin-top: clamp(80px, 7.5vw, 128px); }
+}
+
 /* =====================================================================
    RESPONSIVE: each width designed, not just reflowed.
    Nav collapses at 1120; grids at 900 and 600 (different breakpoints on purpose).
@@ -452,23 +577,44 @@ html.menu-open, html.menu-open body { overflow: hidden; } /* lock the page behin
   .need__title { grid-column: 1 / 4; margin: 0; }
   .need p { grid-column: 4 / 9; }
   .focus__intro { grid-column: 1 / 8; }
-  .focus__index { display: none; }
-  .focus__media { display: none; }
-  .focus__list { grid-column: 1 / -1; }
+  .focus__index, .focus__media, .js .focus__track { display: none; }
+  .js .focus__pin { position: static; }
+  .focus__copy { grid-column: 1 / -1; }
+  .focus__list, .js .focus__list { display: block; border-top: 0; }
+  .js .area { pointer-events: auto; }
+  .js .area > * { opacity: 1; transform: none; }
+  .area p { font-size: var(--fs-body); }
   .area, .area:first-child, .area:last-child { min-height: 0; border-top: 0; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); column-gap: var(--gap); align-content: start; padding-block: 36px; }
   .area:first-child { padding-top: 0; }
   .area__media { display: block; grid-column: 1 / 4; grid-row: 1 / 4; aspect-ratio: 4 / 5; }
-  .area__title, .area p { grid-column: 4 / 9; }
-  .area:not(.is-current) .area__title, .area:not(.is-current) p { color: inherit; }
+  .area__title, .area p, .area__n { grid-column: 4 / 9; }
+  .area__n { font-size: clamp(2.75rem, 1.5rem + 3vw, 4rem); margin-top: 0; }
   .area p { color: var(--dim-paper) !important; }
   .why__intro, .team__intro { grid-column: 1 / 8; }
   .proof__title { grid-column: 1 / 5; }
+  .pv2__lead-title { grid-column: 1 / -1; }
+  .pv2__lead p { grid-column: 1 / -1; margin-top: 24px; max-width: 34em; }
+  .pv2__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, auto auto auto); row-gap: 48px; }
   .proof__row p { grid-column: 5 / 9; padding-top: 0.2em; }
   .people { grid-column: 1 / -1; }
   .team__cta { grid-column: 1 / -1; }
-  .footer__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .footer__col { grid-column: span 1; }
   .chapters__label { min-width: 0; }
+}
+
+/* The focus stage needs height as well as width: short screens (a phone on its side, a small laptop window) get the
+   stacked version, with each area's own picture, exactly as on tablet. main.js uses the same condition. */
+@media (min-width: 900px) and (max-height: 699px) {
+  .focus__index, .focus__media, .js .focus__track { display: none; }
+  .js .focus__pin { position: static; }
+  .focus__copy { grid-column: 1 / -1; }
+  .focus__list, .js .focus__list { display: block; border-top: 0; }
+  .js .area { pointer-events: auto; }
+  .js .area > * { opacity: 1; transform: none; }
+  .area p { font-size: var(--fs-body); }
+  .area, .area:first-child, .area:last-child { min-height: 0; border-top: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); align-content: start; padding-block: 36px; }
+  .area:first-child { padding-top: 0; }
+  .area__media { display: block; grid-column: 1 / 5; grid-row: 1 / 4; aspect-ratio: 4 / 5; }
+  .area__title, .area p { grid-column: 6 / 13; }
 }
 
 @media (max-width: 599px) {
@@ -495,15 +641,13 @@ html.menu-open, html.menu-open body { overflow: hidden; } /* lock the page behin
   .area, .area:first-child, .area:last-child { grid-template-columns: 1fr; padding-block: 40px; }
   .area:first-child { padding-top: 0; }
   .area__media { grid-column: 1; grid-row: auto; aspect-ratio: 4 / 3; margin-bottom: 24px; }
-  .area__title, .area p { grid-column: 1; }
+  .area__title, .area p, .area__n { grid-column: 1; }
   .proof__row { row-gap: 10px; }
   .proof__title, .proof__row p { grid-column: 1 !important; }
   .people { grid-template-columns: 1fr; row-gap: 44px; }
-  .footer__brand { flex-direction: column; align-items: flex-start; }
-  .footer__brand-meta { flex-direction: column; gap: 14px; }
-  .footer__grid { grid-template-columns: 1fr; row-gap: 40px; }
-  .footer__base { flex-direction: column; align-items: flex-start; gap: 14px; }
-  .footer__legal { flex-wrap: wrap; gap: 12px 24px; }
+  .pv2__grid { grid-template-columns: 1fr; grid-template-rows: none; row-gap: 40px; }
+  .pv2__grid li { grid-row: auto; grid-template-rows: none; }
+
 }
 
 /* Short viewports: the lede gives way; the ticker and the actions never do */
@@ -526,6 +670,6 @@ html.menu-open, html.menu-open body { overflow: hidden; } /* lock the page behin
   *, *::before, *::after { animation: none !important; transition-duration: 0.001ms !important; transition-delay: 0ms !important; }
   .js .odo__in, .js .reel__video, .js [data-fade], .js [data-rule] > *, .js .hero__lede, .js .hero__ctas, .js .quote, .js .chapters, .js .nav { opacity: 1 !important; transform: none !important; }
   .js [data-split].is-split .line__in, .js [data-unveil] img { transform: none !important; }
-  .js [data-unveil] img { clip-path: none !important; }
+  .js [data-unveil] img, .focus__img.is-active { opacity: 1 !important; }
   .js [data-rule]::before, .js .hero__foot::before { transform: none !important; }
 }

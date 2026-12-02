@@ -315,22 +315,25 @@
     if (reduce || !hasGSAP()) return;
     const focus = $('.focus'), why = $('.why');
     const ink = '#131620', paper = '#f4f4f2';
-    // done by the time a heading can be read (section top at 55%): type never sits on a mid-grey
-    if (focus) gsap.fromTo(focus, { backgroundColor: paper }, { backgroundColor: ink, ease: 'none', scrollTrigger: { trigger: focus, start: 'top 100%', end: 'top 55%', scrub: true } });
-    if (why) gsap.fromTo(why, { backgroundColor: ink }, { backgroundColor: paper, ease: 'none', scrollTrigger: { trigger: why, start: 'top 100%', end: 'top 60%', scrub: true } });
+    // Quick and eased (round 3): the change is done while the new section fills only the bottom fifth of the screen,
+    // so nothing ever sits on a muddy mid-grey (it used to take 40% of a screen).
+    if (focus) gsap.fromTo(focus, { backgroundColor: paper }, { backgroundColor: ink, ease: 'power1.inOut', scrollTrigger: { trigger: focus, start: 'top 100%', end: 'top 80%', scrub: true } });
+    if (why) gsap.fromTo(why, { backgroundColor: ink }, { backgroundColor: paper, ease: 'power1.inOut', scrollTrigger: { trigger: why, start: 'top 100%', end: 'top 80%', scrub: true } });
   }
 
   /* ------------------------------------------------------------------
-     FOCUS: a pinned frame on desktop; each area swaps the picture as it
-     crosses the reading line. An iris wipe that appears nowhere else.
+     FOCUS: one pinned stage on desktop, picture and words together. The
+     track beneath drives which area shows; the index fills as you read
+     each area and jumps to one on click. On tablet and phone the areas sit
+     in the flow with their own pictures, so this only keeps state.
   ------------------------------------------------------------------ */
   function initFocus() {
     const stage = $('[data-focus]');
-    if (!stage || !hasGSAP()) return;
-    const imgs = $$('[data-focus-img]', stage);
-    const items = $$('[data-focus-item]', stage);
-    let current = 0;
-    items[0] && items[0].classList.add('is-current');
+    if (!stage) return;
+    const imgs = $$('[data-focus-img]', stage), items = $$('[data-focus-item]', stage), go = $$('[data-focus-go]', stage);
+    const pin = $('.focus__pin', stage), track = $('.focus__track', stage), fills = $$('.focus__index b', stage);
+    const N = items.length, desktop = matchMedia('(min-width: 900px) and (min-height: 700px)');   // the same condition as the CSS stage
+    let current = -1, ticking = false;
     const set = n => {
       if (n === current) return;
       const prev = current; current = n;
@@ -340,9 +343,30 @@
         im.style.zIndex = k === n ? 3 : k === prev ? 2 : 1;
       });
       items.forEach((it, k) => it.classList.toggle('is-current', k === n));
-      $$('.focus__index li', stage).forEach((li, k) => li.classList.toggle('is-active', k === n));
+      go.forEach((b, k) => { b.classList.toggle('is-active', k === n); b.setAttribute('aria-pressed', k === n ? 'true' : 'false'); });
     };
-    items.forEach((item, k) => ScrollTrigger.create({ trigger: item, start: 'top 58%', end: 'bottom 58%', onToggle: s => { if (s.isActive) set(k); } }));
+    set(0);
+    const pinTop = () => parseFloat(getComputedStyle(pin).top) || 0;
+    // 0 when the stage pins, 1 when it lets go: the pinned scroll is exactly the track's height
+    const progress = () => Math.min(1, Math.max(0, (pinTop() - stage.getBoundingClientRect().top) / track.offsetHeight));
+    const update = () => {
+      ticking = false;
+      if (!desktop.matches || !track.offsetHeight) return;
+      const p = progress();
+      set(Math.min(N - 1, Math.floor(p * N)));
+      fills.forEach((b, k) => b.style.setProperty('--p', Math.min(1, Math.max(0, p * N - k)).toFixed(3)));
+    };
+    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+    addEventListener('resize', update);
+    update();
+    // jump to an area: land a third of the way into its stretch of the track
+    const jump = k => {
+      const y = scrollY + stage.getBoundingClientRect().top - pinTop() + (k + 0.34) / N * track.offsetHeight;
+      if (lenis) lenis.scrollTo(y, { duration: 1.4, easing: x => 1 - Math.pow(1 - x, 4) }); else scrollTo({ top: y, behavior: reduce ? 'auto' : 'smooth' });
+    };
+    go.forEach((b, k) => b.addEventListener('click', () => jump(k)));
+    // a keyboard user tabbing into an area that isn't showing (the Nexxis link) is taken to it
+    items.forEach((it, k) => it.addEventListener('focusin', () => { if (desktop.matches && current !== k) jump(k); }));
   }
 
   /* Subtle parallax on the large still. */
@@ -424,23 +448,23 @@
       // the logo sting plays once in the nav as the page arrives (never blocks: the hero is already up)
       const logo = $('.nav__logo'), svg = logo && $('svg.ls', logo);
       if (svg && window.DSCSting && !reduce) {
-        setTimeout(() => { logo.classList.add('is-ready'); window.DSCSting.play(svg, { speed: 0.9 }); }, 450); // the plug arrives once the nav is fully up
+        setTimeout(() => { logo.classList.add('is-ready'); window.DSCSting.play(svg, { speed: 0.9 }); }, 450); // the plug arrives as the nav finishes fading up
         // The hero's ripple opens the page on its own beat (Luke, 2 Dec: "part of the opening"): it leaves the logo's
         // corner ~0.45s in, while the headline rises, rather than waiting ~1.5s for the logo to finish plugging in.
         setTimeout(() => document.dispatchEvent(new CustomEvent('dsc:ripple', { detail: { at: window.DSCSting.portAt(svg) } })), 450);
       } else if (logo) logo.classList.add('is-ready');
       // the footer logo (full colour) plugs in once, when it scrolls into view
-      const foot = $('.footer__logo'), fsvg = foot && $('svg.ls', foot);
+      const foot = $$('.footer__logo').find(el => el.offsetParent !== null), fsvg = foot && $('svg.ls', foot);   // the visible footer route's logo
       if (fsvg && window.DSCSting && !reduce) {
         foot.classList.add('is-waiting');
         const io = new IntersectionObserver(([e]) => {
           if (!e.isIntersecting) return;
           io.disconnect();
           foot.classList.remove('is-waiting');
-          window.DSCSting.play(fsvg, { speed: 1 });
+          window.DSCSting.play(fsvg, { speed: 1, from: -16, onComplete: () => foot.classList.add('is-ready') });
         }, { threshold: 0.9 });
         io.observe(foot);
-      }
+      } else if (foot) foot.classList.add('is-ready');
     };
     (document.fonts && document.fonts.ready ? Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 1500))]) : Promise.resolve()).then(ready);
     let rw = innerWidth, t;
